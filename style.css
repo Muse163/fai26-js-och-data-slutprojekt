@@ -73,3 +73,32 @@ button {
 button:hover {
   background-color: #218838;
 }
+
+/* Styling för länken som görs om till en knapp */
+.btn-primary {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  transition: background-color 0.2s;
+  width: 100%;
+  max-width: 400px;
+}
+
+.btn-primary:hover {
+  background-color: #218838;
+}
+
+/* Grundläggande styling för ToDo-listan */
+#todoList {
+  list-style-type: none;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 10px;
+}
