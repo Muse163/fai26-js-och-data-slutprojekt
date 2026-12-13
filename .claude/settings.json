@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(**/*.html)",
+      "Write(**/*.html)",
+      "Edit(**/*.css)",
+      "Write(**/*.css)",
+      "Edit(**/*.js)",
+      "Write(**/*.js)",
+      "Edit(.agents/**)",
+      "Write(.agents/**)",
+      "Edit(AGENTS.md)",
+      "Write(AGENTS.md)"
+    ]
+  }
+}
