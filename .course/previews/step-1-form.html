@@ -1,17 +1,21 @@
-<!doctype html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-#pixel-scope{--ink:var(--foreground,CanvasText);--sub:color-mix(in srgb,var(--ink) 76%,var(--background,Canvas));--leaf:#087654;--mark:#15956c;--paper:#ffffff;--edge:#1b1b25;font-family:var(--font-sans,system-ui);color:var(--ink);display:grid;grid-template-columns:minmax(274px,43%) minmax(0,1fr);gap:0 28px;align-items:start}
+#pixel-scope{--ink:var(--foreground,CanvasText);--sub:color-mix(in srgb,var(--ink) 76%,var(--background,Canvas));--leaf:#087654;--mark:#15956c;--paper:#f7f6fb;--edge:#1b1b25;font-family:var(--font-sans,system-ui);color:var(--ink);display:grid;grid-template-columns:minmax(274px,43%) minmax(0,1fr);gap:0 28px;align-items:start}
 #pixel-scope *{box-sizing:border-box}
 #pixel-scope :is(h1,h2,p,ol,figure){margin:0;padding:0}
 #pixel-scope figure{width:100%;max-width:314px;justify-self:center;padding:0 4px}
 #pixel-scope .device{background:var(--edge);padding:7px;border-radius:43px;box-shadow:0 0 0 1px #797a85,0 6px 12px #08082216,inset 0 0 0 2px #ffffff12}
-#pixel-scope .screen{color:#202920;aspect-ratio:390/844;width:100%;overflow:hidden;border-radius:36px;background:var(--paper);padding:34px 16px 24px;display:flex;flex-direction:column;gap:12px}
-#pixel-scope .zone{position:relative;border:1.75px solid var(--mark);border-radius:14px;padding:10px;transition:background .15s}
-#pixel-scope .tags{display:flex;gap:4px;position:absolute;top:-12px;right:10px;z-index:2}
+#pixel-scope .screen{color:#20202a;aspect-ratio:390/844;width:100%;overflow:hidden;border-radius:36px;background:var(--paper);padding:34px 16px 24px;display:flex;flex-direction:column;gap:14px}
+#pixel-scope .app-header{text-align:center;font-size:20px;font-weight:700;color:#222}
+#pixel-scope .app-card{background:#fff;border-radius:12px;padding:16px 12px 14px;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:12px}
+#pixel-scope .field{display:flex;flex-direction:column;gap:4px}
+#pixel-scope .field label{font-size:12px;font-weight:700;color:#333}
+#pixel-scope .field input,#pixel-scope .field textarea,#pixel-scope .field select{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:13px;font-family:inherit;background:#fff;color:#222}
+#pixel-scope .field textarea{resize:none;height:56px}
+#pixel-scope .save-btn{width:100%;padding:10px;background:#28a745;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:700;margin-top:4px}
+#pixel-scope .zone{position:relative;border:1.75px solid var(--mark);border-radius:16px;padding:14px 10px 10px;transition:background .15s}
+#pixel-scope .zone.logic{border-style:dashed}
+#pixel-scope .zone .zone{padding:12px 8px 8px;display:flex;flex-direction:column;gap:10px}
+#pixel-scope .tags{display:flex;gap:4px;position:absolute;top:-13px;right:11px;z-index:2}
 #pixel-scope .tags b,#pixel-scope .notes li:before{display:grid;place-items:center;color:#fff;background:var(--leaf);border-radius:50%;font-weight:650;font-size:14px;width:28px;height:28px;line-height:1}
 #pixel-scope .tags b{height:23px;width:23px;font-size:12px;box-shadow:0 0 0 2px var(--paper)}
 #pixel-scope figcaption{text-align:center;color:var(--sub);font-size:12.5px;margin:13px 0 22px}
@@ -48,15 +52,6 @@
     & .zone[data-steps~="3"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
   }
 }
-#pixel-scope .app-title{font-size:21px;font-weight:700;color:#202920;line-height:1.2}
-#pixel-scope .field-group{display:grid;gap:10px}
-#pixel-scope .field{display:grid;gap:4px}
-#pixel-scope .field label{font-size:13px;font-weight:600;color:#202920}
-#pixel-scope .field input,
-#pixel-scope .field textarea,
-#pixel-scope .field select{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid #c6cec5;border-radius:8px;background:#fff;color:#202920}
-#pixel-scope .field textarea{resize:none;height:66px}
-#pixel-scope .save-btn{width:100%;min-height:42px;border:0;border-radius:8px;background:#275d36;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:default}
 @media(min-width:626px){
 #pixel-scope .notes{padding:52px 7px 0 0}
 #pixel-scope figure{max-width:304px;padding-top:4px}
@@ -74,32 +69,31 @@
   <figure>
     <div class="device">
       <div class="screen">
-        <div class="zone" data-steps="1">
-          <span class="tags"><b class="n1">1</b></span>
-          <div class="app-title">Ny ToDo</div>
-        </div>
-        <div class="zone field-group" data-steps="2">
-          <span class="tags"><b class="n2">2</b></span>
-          <div class="field">
-            <label for="p-title">Titel</label>
-            <input id="p-title" type="text" placeholder="T.ex. Köpa mjölk" readonly>
+        <div class="app-header">Ny ToDo</div>
+        <div class="zone logic" data-steps="1 2">
+          <span class="tags"><b class="n1">1</b><b class="n2">2</b></span>
+          <div class="app-card">
+            <div class="zone logic" data-steps="3">
+              <span class="tags"><b class="n3">3</b></span>
+              <div class="field">
+                <label>Titel</label>
+                <input type="text" placeholder="Vad behöver göras?" readonly />
+              </div>
+              <div class="field">
+                <label>Beskrivning</label>
+                <textarea placeholder="Skriv en kort beskrivning..." readonly></textarea>
+              </div>
+              <div class="field">
+                <label>Prioritet</label>
+                <select aria-label="Prioritet">
+                  <option>Låg</option>
+                  <option>Medel</option>
+                  <option selected>Hög</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="save-btn">Spara</button>
           </div>
-          <div class="field">
-            <label for="p-desc">Beskrivning</label>
-            <textarea id="p-desc" placeholder="Lägg till en beskrivning..." readonly></textarea>
-          </div>
-          <div class="field">
-            <label for="p-prio">Prioritet</label>
-            <select id="p-prio">
-              <option>Låg</option>
-              <option>Medel</option>
-              <option>Hög</option>
-            </select>
-          </div>
-        </div>
-        <div class="zone" data-steps="3">
-          <span class="tags"><b class="n3">3</b></span>
-          <button class="save-btn" type="button">Spara</button>
         </div>
       </div>
     </div>
@@ -107,24 +101,22 @@
   </figure>
   <section class="notes">
     <header class="intro">
-      <h1>Visa formuläret för att skapa en todo</h1>
-      <p>Öppna <code>form.html</code> i webbläsaren. Kontrollera att du ser rubriken <strong>Ny ToDo</strong>, fälten och knappen <strong>Spara</strong>.</p>
+      <h1>Läs av formulärets värden när du klickar på Spara</h1>
+      <p>Fyll i titel och beskrivning, välj <strong>Hög</strong> och klicka på <strong>Spara</strong>. Kontrollera i konsolen att värdena skrivs ut och att sidan inte laddas om.</p>
     </header>
     <ol>
       <li><div>
-        <h2>Skapa <code>form.html</code> med rubriken Ny ToDo</h2>
-        <p>Vi skapar en egen sida för formuläret, eftersom appen använder <code>form.html</code> för att skapa nya todos.</p>
+        <h2>Koppla <code>script.js</code> till <code>form.html</code></h2>
+        <p>Utan en kopplad JavaScript-fil händer inget när användaren klickar på <strong>Spara</strong>.</p>
       </div></li>
       <li><div>
-        <h2>Lägg till fälten för titel, beskrivning och prioritet</h2>
-        <p>Varje fält behöver en <code>label</code> och en <code>placeholder</code> så att användaren ser vad de ska skriva.</p>
+        <h2>Stoppa sidomladdningen vid <code>submit</code></h2>
+        <p>Annars laddar webbläsaren om sidan direkt när formuläret skickas, innan vi hinner läsa av värdena.</p>
       </div></li>
       <li><div>
-        <h2>Lägg till knappen Spara och enkel CSS</h2>
-        <p>Knappen <strong>Spara</strong> skickar formuläret i nästa steg, och lite CSS ger sidan en tydlig layout redan nu.</p>
+        <h2>Skriv ut titel, beskrivning och prioritet i konsolen</h2>
+        <p>Vi kontrollerar att rätt värden når vår kod innan vi skickar dem till API:t.</p>
       </div></li>
     </ol>
   </section>
 </article>
-</body>
-</html>
