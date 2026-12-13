@@ -1,0 +1,138 @@
+<style>
+#pixel-scope{--ink:var(--foreground,CanvasText);--sub:color-mix(in srgb,var(--ink) 76%,var(--background,Canvas));--leaf:#087654;--mark:#15956c;--paper:#f7f6fb;--edge:#1b1b25;font-family:var(--font-sans,system-ui);color:var(--ink);display:grid;grid-template-columns:minmax(274px,43%) minmax(0,1fr);gap:0 28px;align-items:start}
+#pixel-scope *{box-sizing:border-box}
+#pixel-scope :is(h1,h2,p,ol,figure){margin:0;padding:0}
+#pixel-scope figure{width:100%;max-width:314px;justify-self:center;padding:0 4px}
+#pixel-scope .device{background:var(--edge);padding:7px;border-radius:43px;box-shadow:0 0 0 1px #797a85,0 6px 12px #08082216,inset 0 0 0 2px #ffffff12}
+#pixel-scope .screen{color:#20202a;aspect-ratio:390/844;width:100%;overflow:hidden;border-radius:36px;background:var(--paper);padding:34px 16px 24px;display:flex;flex-direction:column;gap:14px}
+#pixel-scope .app-title{font-size:22px;font-weight:700;margin:0 4px;color:#1b1b25}
+#pixel-scope .mock-form{display:flex;flex-direction:column;gap:12px}
+#pixel-scope .field{display:flex;flex-direction:column;gap:4px}
+#pixel-scope .field label{font-size:13px;font-weight:600;color:#2c2c38}
+#pixel-scope .field input,#pixel-scope .field textarea,#pixel-scope .field select{font:inherit;font-size:13px;padding:8px 10px;border:1px solid #d0d2dc;border-radius:10px;background:#fff;color:#20202a}
+#pixel-scope .field textarea{resize:none;height:66px}
+#pixel-scope .submit-btn{margin-top:4px;padding:10px 14px;border:0;border-radius:10px;background:#1b1b25;color:#fff;font:600 14px var(--font-sans,system-ui);cursor:default}
+#pixel-scope .zone{position:relative;border:1.75px solid var(--mark);border-radius:16px;padding:12px 10px;transition:background .15s}
+#pixel-scope .zone.logic{border-style:dashed}
+#pixel-scope .tags{display:flex;gap:4px;position:absolute;top:-13px;right:11px;z-index:2}
+#pixel-scope .tags b,#pixel-scope .notes li:before{display:grid;place-items:center;color:#fff;background:var(--leaf);border-radius:50%;font-weight:650;font-size:14px;width:28px;height:28px;line-height:1}
+#pixel-scope .tags b{height:23px;width:23px;font-size:12px;box-shadow:0 0 0 2px var(--paper)}
+#pixel-scope figcaption{text-align:center;color:var(--sub);font-size:12.5px;margin:13px 0 22px}
+#pixel-scope .notes{padding-top:6px;min-width:0}
+#pixel-scope .notes h1{font-size:19px;line-height:1.35;font-weight:700;letter-spacing:-.45px;margin-bottom:5px}
+#pixel-scope .notes p{font-size:14.5px;line-height:1.5;color:var(--sub);overflow-wrap:anywhere}
+#pixel-scope .notes strong{font-weight:600;color:var(--ink)}
+#pixel-scope code{font:500 .9em var(--font-mono,monospace);color:var(--ink);padding:1px 4px;border-radius:5px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#pixel-scope .notes ol{list-style:none;display:grid;counter-reset:step;margin-top:22px}
+#pixel-scope .notes li{--space:20px;position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:11px;counter-increment:step;padding-bottom:var(--space)}
+#pixel-scope .notes li:last-child{--space:0px}
+/* Keep the hover area continuous while the visible highlights stay separate. */
+#pixel-scope .notes li:after{content:"";position:absolute;inset:-7px -7px calc(var(--space) - 7px);border-radius:15px;background:var(--fill,transparent);pointer-events:none;z-index:-1}
+#pixel-scope .notes li:before{content:counter(step)}
+#pixel-scope .notes h2{font-size:15px;font-weight:675;line-height:1.35;letter-spacing:-.18px;margin:3px 0 5px;text-wrap:pretty}
+/* Only the hovered badge or the innermost marked area activates its steps. */
+#pixel-scope:has(.zone:hover,.notes li:hover){
+  --halo:#15956c42;
+  --wash:color-mix(in srgb,var(--mark) 11%,transparent);
+  & .tags b{background:var(--badge,#d8dce1);color:var(--digit,#525965)}
+  & .notes li:before{background:var(--badge,color-mix(in srgb,var(--ink) 15%,var(--background,Canvas)));color:var(--digit,var(--sub));box-shadow:0 0 0 4px var(--ring-color,transparent)}
+  & .tags b{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--ring-color,transparent)}
+  &:has(.tags .n1:hover,.notes li:nth-child(1):hover),
+  &:has(.zone[data-steps~="1"]:hover):not(:has(.zone[data-steps~="1"] .zone:hover,.tags b:hover)){
+    & :is(.tags .n1,.notes li:nth-child(1)){--badge:var(--leaf);--digit:#fff;--ring-color:var(--halo);--fill:var(--wash)}
+    & .zone[data-steps~="1"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
+  }
+  &:has(.tags .n2:hover,.notes li:nth-child(2):hover),
+  &:has(.zone[data-steps~="2"]:hover):not(:has(.zone[data-steps~="2"] .zone:hover,.tags b:hover)){
+    & :is(.tags .n2,.notes li:nth-child(2)){--badge:var(--leaf);--digit:#fff;--ring-color:var(--halo);--fill:var(--wash)}
+    & .zone[data-steps~="2"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
+  }
+  &:has(.tags .n3:hover,.notes li:nth-child(3):hover),
+  &:has(.zone[data-steps~="3"]:hover):not(:has(.zone[data-steps~="3"] .zone:hover,.tags b:hover)){
+    & :is(.tags .n3,.notes li:nth-child(3)){--badge:var(--leaf);--digit:#fff;--ring-color:var(--halo);--fill:var(--wash)}
+    & .zone[data-steps~="3"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
+  }
+  &:has(.tags .n4:hover,.notes li:nth-child(4):hover),
+  &:has(.zone[data-steps~="4"]:hover):not(:has(.zone[data-steps~="4"] .zone:hover,.tags b:hover)){
+    & :is(.tags .n4,.notes li:nth-child(4)){--badge:var(--leaf);--digit:#fff;--ring-color:var(--halo);--fill:var(--wash)}
+    & .zone[data-steps~="4"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
+  }
+}
+#pixel-scope .flow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;border-top:1px solid var(--border,#bbb);margin-top:16px;padding:14px 0 6px;font-size:14px;line-height:1.45;text-align:center;color:var(--sub)}
+#pixel-scope .flow strong{color:var(--ink);font-weight:600}
+#pixel-scope .flow i{color:var(--mark);font:500 22px/1 system-ui}
+#pixel-scope .flow code{overflow-wrap:anywhere;padding:5px 8px;font-size:13px}
+@media(min-width:626px){
+#pixel-scope .notes{padding:52px 7px 0 0}
+#pixel-scope figure{max-width:304px;padding-top:4px}
+#pixel-scope figcaption{margin:11px 0 0}
+}
+@media(max-width:625px){
+#pixel-scope .flow{flex-direction:column;gap:5px}
+#pixel-scope .flow i{transform:rotate(90deg)}
+#pixel-scope{grid-template-columns:1fr;gap:0}
+#pixel-scope .notes{display:contents}
+#pixel-scope .intro{grid-row:1}
+#pixel-scope figure{grid-row:2;padding-top:22px}
+#pixel-scope .notes ol{margin-top:6px;padding:0 7px 7px}
+}
+</style>
+<article id="pixel-scope" lang="sv">
+  <figure>
+    <div class="device">
+      <div class="screen">
+        <div class="app-title">Ny ToDo</div>
+        <div class="zone logic" data-steps="1 2 3">
+          <span class="tags"><b class="n1">1</b><b class="n2">2</b><b class="n3">3</b></span>
+          <div class="mock-form">
+            <div class="field">
+              <label>Titel</label>
+              <input type="text" placeholder="Vad behöver göras?" readonly />
+            </div>
+            <div class="field">
+              <label>Beskrivning</label>
+              <textarea placeholder="Skriv en kort beskrivning..." readonly></textarea>
+            </div>
+            <div class="field">
+              <label>Prioritet</label>
+              <select disabled>
+                <option>Låg</option>
+                <option>Medel</option>
+                <option>Hög</option>
+              </select>
+            </div>
+            <button type="button" class="submit-btn">Spara</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Skiss av målet</figcaption>
+  </figure>
+  <section class="notes">
+    <header class="intro">
+      <h1>Skicka den nya todon till API:t när du trycker på Spara</h1>
+      <p>Fyll i formuläret och tryck på <strong>Spara</strong>. Kontrollera i webbläsarens nätverksflik eller konsol att <code>POST /v1/todos</code> svarar med status <code>201</code> och den nya todon.</p>
+    </header>
+    <ol>
+      <li><div>
+        <h2>Lägg in API-adress och headers</h2>
+        <p>Vi talar om för <code>script.js</code> var API:t finns och att vi skickar JSON.</p>
+      </div></li>
+      <li><div>
+        <h2>Gör submit-funktionen asynkron</h2>
+        <p>Med <code>async</code> kan koden vänta på svaret från servern utan att låsa sidan.</p>
+      </div></li>
+      <li><div>
+        <h2>Skicka todon med POST och logga svaret</h2>
+        <p>Vi skickar fälten till <code>/v1/todos</code> och kontrollerar att servern skapar todon.</p>
+      </div></li>
+    </ol>
+  </section>
+  <div class="flow">
+    <strong>Tryck på Spara</strong>
+    <i>→</i>
+    <code>POST /v1/todos</code>
+    <i>→</i>
+    <strong>Status <code>201</code> och ny todo med <code>id</code></strong>
+  </div>
+</article>
