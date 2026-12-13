@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ny ToDo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Ny ToDo</h1>
+    </header>
+
+    <main>
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label for="title">Titel</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Vad behöver göras?"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Beskrivning</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Skriv en kort beskrivning..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Prioritet</label>
+          <select id="priority" name="priority">
+            <option value="low">Låg</option>
+            <option value="medium">Medel</option>
+            <option value="high">Hög</option>
+          </select>
+        </div>
+
+        <button type="submit">Spara</button>
+      </form>
+    </main>
+  </body>
+</html>

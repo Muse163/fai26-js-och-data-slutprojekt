@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<style>
+#pixel-overview{--ink:var(--foreground,CanvasText);--sub:color-mix(in srgb,var(--ink) 72%,var(--background,Canvas));--leaf:#087654;--mark:#15956c;--paper:#f7f6fb;--edge:#1b1b25;--line:var(--border,#c8ccd4);font-family:var(--font-sans,system-ui);color:var(--ink);display:flex;flex-direction:column;gap:16px}
+#pixel-overview *{box-sizing:border-box;margin:0;padding:0}
+#pixel-overview .header{display:flex;flex-direction:column;gap:4px}
+#pixel-overview .header h1{font-size:18px;font-weight:700;letter-spacing:-.3px}
+#pixel-overview .header p{font-size:13.5px;color:var(--sub)}
+#pixel-overview .map{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+#pixel-overview .phone{width:176px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#pixel-overview .device{width:100%;background:var(--edge);padding:5px;border-radius:26px;box-shadow:0 0 0 1px #797a85,0 4px 10px #08082214}
+#pixel-overview .screen{background:var(--paper);color:#20202a;border-radius:21px;padding:14px 10px;min-height:175px;display:flex;flex-direction:column;gap:8px;font-size:11px}
+#pixel-overview .screen h2{font-size:12.5px;font-weight:700;border-bottom:1px solid #e2e4ea;padding-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+#pixel-overview .btn{display:inline-block;background:var(--leaf);color:#fff;font-size:10px;font-weight:600;padding:3px 7px;border-radius:6px}
+#pixel-overview .btn.danger{background:#c53030}
+#pixel-overview .card{background:#fff;border:1px solid #e2e4ea;border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:3px}
+#pixel-overview .row{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#pixel-overview .link{color:var(--leaf);font-weight:600;font-size:10px}
+#pixel-overview .field{background:#fff;border:1px solid #d4d7df;border-radius:6px;padding:4px 6px;color:#6c727f;font-size:10px}
+#pixel-overview .file{font:600 12px var(--font-mono,monospace);color:var(--ink)}
+#pixel-overview .arrows{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:130px}
+#pixel-overview .arrow{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub);text-align:center}
+#pixel-overview .arrow span{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);padding:2px 7px;border-radius:999px;font-size:10.5px}
+#pixel-overview .arrow i{font-style:normal;color:var(--mark);font-weight:700;font-size:15px;line-height:1}
+#pixel-overview .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+#pixel-overview .group h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);margin-bottom:6px}
+#pixel-overview .list{list-style:none;display:flex;flex-direction:column;gap:5px}
+#pixel-overview .list li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub)}
+#pixel-overview .list li.current{color:var(--ink);font-weight:650}
+#pixel-overview .badge{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0;background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--sub)}
+#pixel-overview .list li.current .badge{background:var(--leaf);color:#fff}
+@media(max-width:540px){#pixel-overview .arrows{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<article id="pixel-overview">
+  <header class="header">
+    <h1>Översikt: Todo-appen (Grupp B)</h1>
+    <p>Appen har två sidor och nio steg i planen. Grön markerar steget vi börjar med.</p>
+  </header>
+
+  <section class="map" aria-label="Appens sidor">
+    <div class="phone">
+      <div class="device">
+        <div class="screen">
+          <h2><span>ToDos</span><span class="btn">Ny ToDo</span></h2>
+          <div class="card">
+            <div class="row"><strong>Köpa mjölk</strong><span class="link">Öppna</span></div>
+            <span style="color:#6c727f;font-size:10px">Prioritet: Hög</span>
+          </div>
+          <div class="card">
+            <div class="row"><strong>Ringa tandläkaren</strong><span class="link">Öppna</span></div>
+            <span style="color:#6c727f;font-size:10px">Prioritet: Medel</span>
+          </div>
+        </div>
+      </div>
+      <span class="file">index.html</span>
+    </div>
+
+    <div class="arrows">
+      <div class="arrow">
+        <span>Ny ToDo / Öppna</span>
+        <i>&rarr;</i>
+      </div>
+      <div class="arrow">
+        <i>&larr;</i>
+        <span>Spara / Radera ToDo</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="device">
+        <div class="screen">
+          <h2><span>Ny / Redigera ToDo</span></h2>
+          <div class="field">Titel</div>
+          <div class="field" style="min-height:34px">Beskrivning</div>
+          <div class="field">Prioritet: Hög &#9662;</div>
+          <div class="row" style="margin-top:auto">
+            <span class="btn">Spara</span>
+            <span class="btn danger">Radera ToDo</span>
+          </div>
+        </div>
+      </div>
+      <span class="file">form.html</span>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Planens steg">
+    <div class="group">
+      <h3>Måste</h3>
+      <ol class="list">
+        <li class="current"><span class="badge">1</span>Skapa en todo</li>
+        <li><span class="badge">2</span>Visa listan</li>
+        <li><span class="badge">3</span>Öppna detaljvyn</li>
+        <li><span class="badge">4</span>Redigera en todo</li>
+        <li><span class="badge">5</span>Radera en todo</li>
+      </ol>
+    </div>
+    <div class="group">
+      <h3>Bra att ha</h3>
+      <ol class="list">
+        <li><span class="badge">6</span>Sök</li>
+        <li><span class="badge">7</span>Filtrera på klar</li>
+        <li><span class="badge">8</span>Sortera</li>
+        <li><span class="badge">9</span>Deadline</li>
+      </ol>
+    </div>
+  </section>
+</article>
+</body>
+</html>
