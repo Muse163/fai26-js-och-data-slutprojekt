@@ -93,7 +93,7 @@ todoForm.addEventListener("submit", async function (event) {
     console.log("--- ToDo skapad framgångsrikt i API! ---");
     console.log(todo);
 
-    todoForm.reset();
+    window.location.href = "index.html";
   } catch (error) {
     console.error(
       "Nätverksfel! Kunde inte nå API-servern. Kontrollera din API_URL.",
