@@ -13,9 +13,19 @@
 
     <main>
       <a href="form.html" class="btn-primary">Ny ToDo</a>
+
+      <div class="form-group">
+        <label for="searchInput">Sök</label>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Sök efter titel eller beskrivning..."
+        />
+      </div>
+
       <ul id="todoList"></ul>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="./script.js"></script>
   </body>
 </html>

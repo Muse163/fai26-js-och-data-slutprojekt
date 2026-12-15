@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+#pixel-scope{--ink:var(--foreground,CanvasText);--sub:color-mix(in srgb,var(--ink) 76%,var(--background,Canvas));--leaf:#087654;--mark:#15956c;--paper:#f7f6fb;--edge:#1b1b25;font-family:var(--font-sans,system-ui);color:var(--ink);display:grid;grid-template-columns:minmax(274px,43%) minmax(0,1fr);gap:0 28px;align-items:start}
+#pixel-scope *{box-sizing:border-box}
+#pixel-scope :is(h1,h2,p,ol,figure){margin:0;padding:0}
+#pixel-scope figure{width:100%;max-width:314px;justify-self:center;padding:0 4px}
+#pixel-scope .device{background:var(--edge);padding:7px;border-radius:43px;box-shadow:0 0 0 1px #797a85,0 6px 12px #08082216,inset 0 0 0 2px #ffffff12}
+#pixel-scope .screen{color:#20202a;aspect-ratio:390/844;width:100%;overflow:hidden;border-radius:36px;background:#f4f7f6;padding:34px 16px 24px;display:flex;flex-direction:column;gap:14px}
+#pixel-scope .zone{position:relative;border:1.75px solid var(--mark);border-radius:12px;padding:6px 8px;transition:background .15s}
+#pixel-scope .zone.logic{border-style:dashed;padding:8px 10px}
+#pixel-scope .tags{display:flex;gap:4px;position:absolute;top:-13px;right:10px;z-index:2}
+#pixel-scope .tags b,#pixel-scope .notes li:before{display:grid;place-items:center;color:#fff;background:var(--leaf);border-radius:50%;font-weight:650;font-size:14px;width:28px;height:28px;line-height:1}
+#pixel-scope .tags b{height:23px;width:23px;font-size:12px;box-shadow:0 0 0 2px #fff}
+#pixel-scope figcaption{text-align:center;color:var(--sub);font-size:12.5px;margin:13px 0 22px}
+#pixel-scope .notes{padding-top:6px;min-width:0}
+#pixel-scope .notes h1{font-size:19px;line-height:1.35;font-weight:700;letter-spacing:-.45px;margin-bottom:5px}
+#pixel-scope .notes p{font-size:14.5px;line-height:1.5;color:var(--sub);overflow-wrap:anywhere}
+#pixel-scope .notes strong{font-weight:600;color:var(--ink)}
+#pixel-scope code{font:500 .9em var(--font-mono,monospace);color:var(--ink);padding:1px 4px;border-radius:5px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#pixel-scope .notes ol{list-style:none;display:grid;counter-reset:step;margin-top:22px}
+#pixel-scope .notes li{--space:20px;position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:11px;counter-increment:step;padding-bottom:var(--space)}
+#pixel-scope .notes li:last-child{--space:0px}
+#pixel-scope .notes li:after{content:"";position:absolute;inset:-7px -7px calc(var(--space) - 7px);border-radius:15px;background:var(--fill,transparent);pointer-events:none;z-index:-1}
+#pixel-scope .notes li:before{content:counter(step)}
+#pixel-scope .notes h2{font-size:15px;font-weight:675;line-height:1.35;letter-spacing:-.18px;margin:3px 0 5px;text-wrap:pretty}
+#pixel-scope:has(.zone:hover,.notes li:hover){
+  --halo:#15956c42;
+  --wash:color-mix(in srgb,var(--mark) 11%,transparent);
+  & .tags b{background:var(--badge,#d8dce1);color:var(--digit,#525965)}
+  & .notes li:before{background:var(--badge,color-mix(in srgb,var(--ink) 15%,var(--background,Canvas)));color:var(--digit,var(--sub));box-shadow:0 0 0 4px var(--ring-color,transparent)}
+  & .tags b{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--ring-color,transparent)}
+  &:has(.tags .n1:hover,.notes li:nth-child(1):hover),
+  &:has(.zone[data-steps~="1"]:hover):not(:has(.zone[data-steps~="1"] .zone:hover,.tags b:hover)){
+    & :is(.tags .n1,.notes li:nth-child(1)){--badge:var(--leaf);--digit:#fff;--ring-color:var(--halo);--fill:var(--wash)}
+    & .zone[data-steps~="1"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
+  }
+  &:has(.tags .n2:hover,.notes li:nth-child(2):hover),
+  &:has(.zone[data-steps~="2"]:hover):not(:has(.zone[data-steps~="2"] .zone:hover,.tags b:hover)){
+    & :is(.tags .n2,.notes li:nth-child(2)){--badge:var(--leaf);--digit:#fff;--ring-color:var(--halo);--fill:var(--wash)}
+    & .zone[data-steps~="2"]{background:var(--wash);border-color:var(--leaf);box-shadow:0 0 0 3px var(--halo)}
+  }
+}
+#pixel-scope .flow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;border-top:1px solid var(--border,#bbb);margin-top:16px;padding:14px 0 6px;font-size:14px;line-height:1.45;text-align:center;color:var(--sub)}
+#pixel-scope .flow strong{color:var(--ink);font-weight:600}
+#pixel-scope .flow i{color:var(--mark);font:500 22px/1 system-ui}
+#pixel-scope .flow code{overflow-wrap:anywhere;padding:5px 8px;font-size:13px}
+@media(min-width:626px){
+#pixel-scope .notes{padding:52px 7px 0 0}
+#pixel-scope figure{max-width:304px;padding-top:4px}
+#pixel-scope figcaption{margin:11px 0 0}
+}
+@media(max-width:625px){
+#pixel-scope .flow{flex-direction:column;gap:5px}
+#pixel-scope .flow i{transform:rotate(90deg)}
+#pixel-scope{grid-template-columns:1fr;gap:0}
+#pixel-scope .notes{display:contents}
+#pixel-scope .intro{grid-row:1}
+#pixel-scope figure{grid-row:2;padding-top:22px}
+#pixel-scope .notes ol{margin-top:6px;padding:0 7px 7px}
+}
+/* App-specifik stil för skissen */
+.app-header{text-align:center;font-size:20px;font-weight:700;color:#333;padding:4px 0}
+.app-card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:11px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field-label{font-size:12px;font-weight:700;color:#333}
+.field-box{border:1px solid #ccc;border-radius:4px;padding:8px 10px;font-size:13px;color:#222;background:#fff}
+.field-box.tall{min-height:48px}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#333;padding:2px 0}
+.btn-save{display:block;width:100%;text-align:center;background:#28a745;color:#fff;font-weight:700;font-size:14px;padding:10px;border-radius:6px}
+</style>
+</head>
+<body>
+<article id="pixel-scope" lang="sv">
+  <figure>
+    <div class="device">
+      <div class="screen">
+        <div class="app-header">Redigera ToDo</div>
+        <div class="app-card">
+          <div class="field">
+            <span class="field-label">Titel</span>
+            <div class="field-box">Förbereda presentation</div>
+          </div>
+          <div class="field">
+            <span class="field-label">Beskrivning</span>
+            <div class="field-box tall">Gå igenom alla slides</div>
+          </div>
+          <div class="field">
+            <span class="field-label">Prioritet</span>
+            <div class="field-box">Hög</div>
+          </div>
+          <div class="zone" data-steps="1">
+            <span class="tags"><b class="n1">1</b></span>
+            <label class="check-row"><input type="checkbox" checked /> Klar</label>
+          </div>
+          <div class="zone logic" data-steps="2">
+            <span class="tags"><b class="n2">2</b></span>
+            <span class="btn-save">Spara ändringar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Skiss av målet</figcaption>
+  </figure>
+  <section class="notes">
+    <header class="intro">
+      <h1>Markera en todo som klar i formuläret</h1>
+      <p>Öppna en todo, bocka i <strong>Klar</strong> och klicka på <strong>Spara ändringar</strong>. Öppna sedan samma todo igen och kontrollera att kryssrutan <strong>Klar</strong> fortfarande är ibockad.</p>
+    </header>
+    <ol>
+      <li><div>
+        <h2>Lägg till kryssrutan Klar i form.html</h2>
+        <p>Användaren behöver en kryssruta i formuläret för att kunna markera en todo som klar eller inte klar.</p>
+      </div></li>
+      <li><div>
+        <h2>Koppla kryssrutan till completedAt i script.js</h2>
+        <p>När todon laddas visar kryssrutan om <code>completedAt</code> har ett värde, och när vi sparar skickar vi <code>Date.now()</code> eller <code>null</code>.</p>
+      </div></li>
+    </ol>
+  </section>
+  <div class="flow">
+    <strong>Bocka i <strong>Klar</strong> + <strong>Spara ändringar</strong></strong>
+    <i>→</i>
+    <code>PUT /v1/todos/{id}</code>
+    <i>→</i>
+    <strong>Kryssrutan är ibockad nästa gång</strong>
+  </div>
+</article>
+</body>
+</html>

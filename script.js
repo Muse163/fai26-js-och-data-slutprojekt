@@ -1,51 +1,7 @@
-// =========================================================================
-// SIMULATOR: Denna del simulerar din server i bakgrunden. Rör inte denna.
-// =========================================================================
-const originalFetch = window.fetch;
-window.fetch = async function (url, options = {}) {
-  if (!url.includes("localhost:3000")) return originalFetch(url, options);
-  const method = options.method || "GET";
-  let db = JSON.parse(localStorage.getItem("mock_db")) || [];
-  if (url.endsWith("/v1/todos") && method === "POST") {
-    const body = JSON.parse(options.body || "{}");
-    if (!body.title)
-      return new Response(JSON.stringify({ error: "Titel saknas" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    const newTodo = {
-      id: "todo_" + Date.now(),
-      createdAt: Date.now(),
-      updatedAt: Date.now(),
-      deletedAt: null,
-      userId: null,
-      title: body.title,
-      description: body.description || null,
-      completedAt: null,
-      dueAt: null,
-      priority: body.priority || null,
-      listId: null,
-      parentId: null,
-    };
-    db.unshift(newTodo);
-    localStorage.setItem("mock_db", JSON.stringify(db));
-    return new Response(JSON.stringify(newTodo), {
-      status: 201,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  if (url.endsWith("/v1/todos") && method === "GET") {
-    return new Response(JSON.stringify(db), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  return originalFetch(url, options);
-};
-// =========================================================================
+import { API_KEY, API_URL } from "./config.local.js";
 
-const API_URL = "http://localhost:3000";
 const headers = {
+  Authorization: `Bearer ${API_KEY}`,
   "Content-Type": "application/json",
 };
 
@@ -53,25 +9,115 @@ const headers = {
 const todoForm = document.getElementById("todoForm");
 
 if (todoForm) {
+  let currentTodo = null;
+
+  const params = new URLSearchParams(window.location.search);
+  const todoId = params.get("id");
+
+  if (todoId) {
+    const heading = document.querySelector("h1");
+    const submitButton = todoForm.querySelector('button[type="submit"]');
+
+    if (heading) heading.textContent = "Redigera ToDo";
+    if (submitButton) submitButton.textContent = "Spara ändringar";
+
+    const deleteBtn = document.getElementById("deleteBtn");
+    if (deleteBtn) {
+      deleteBtn.hidden = false;
+
+      deleteBtn.addEventListener("click", async function () {
+        try {
+          const response = await fetch(`${API_URL}/v1/todos/${todoId}`, {
+            method: "DELETE",
+            headers: headers,
+          });
+
+          if (response.ok) {
+            window.location.href = "index.html";
+          } else {
+            const errorData = await response.json();
+            console.log(
+              `Kunde inte radera. Status: ${response.status}. ${errorData.error}`,
+            );
+          }
+        } catch (error) {
+          console.error("Nätverksfel vid radering:", error);
+        }
+      });
+    }
+
+    async function loadTodo() {
+      try {
+        const response = await fetch(`${API_URL}/v1/todos/${todoId}`, {
+          headers: headers,
+        });
+
+        if (response.ok === false) {
+          const errorData = await response.json();
+          console.log(
+            `Det gick inte. Status: ${response.status}. ${errorData.error}`,
+          );
+          return;
+        }
+
+        const todo = await response.json();
+        currentTodo = todo;
+
+        document.getElementById("title").value = todo.title;
+        document.getElementById("description").value = todo.description || "";
+        document.getElementById("priority").value = todo.priority || "low";
+        document.getElementById("completed").checked = Boolean(
+          todo.completedAt,
+        );
+      } catch (error) {
+        console.error("Kunde inte hämta todon:", error);
+      }
+    }
+
+    loadTodo();
+  }
+
   todoForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const titleValue = document.getElementById("title").value;
     const descriptionValue = document.getElementById("description").value;
     const priorityValue = document.getElementById("priority").value;
-
-    const newTodo = {
-      title: titleValue,
-      description: descriptionValue,
-      priority: priorityValue,
-    };
+    const isCompleted = document.getElementById("completed").checked;
 
     try {
-      const response = await fetch(`${API_URL}/v1/todos`, {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify(newTodo),
-      });
+      let response;
+
+      if (todoId && currentTodo) {
+        const updatedTodo = {
+          ...currentTodo,
+          title: titleValue,
+          description: descriptionValue || null,
+          priority: priorityValue,
+          completedAt: isCompleted
+            ? currentTodo.completedAt || Date.now()
+            : null,
+        };
+
+        response = await fetch(`${API_URL}/v1/todos/${todoId}`, {
+          method: "PUT",
+          headers: headers,
+          body: JSON.stringify(updatedTodo),
+        });
+      } else {
+        const newTodo = {
+          title: titleValue,
+          description: descriptionValue,
+          priority: priorityValue,
+          completedAt: isCompleted ? Date.now() : null,
+        };
+
+        response = await fetch(`${API_URL}/v1/todos`, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(newTodo),
+        });
+      }
 
       if (response.ok === false) {
         const errorData = await response.json();
@@ -82,7 +128,7 @@ if (todoForm) {
       }
 
       const todo = await response.json();
-      console.log("ToDo skapad:", todo);
+      console.log("ToDo sparad:", todo);
 
       window.location.href = "index.html";
     } catch (error) {
@@ -95,6 +141,61 @@ if (todoForm) {
 const todoList = document.getElementById("todoList");
 
 if (todoList) {
+  // 1. Spara alla hämtade todos i en array
+  let allTodos = [];
+
+  // 2. Rita ut listan via en egen funktion
+  function renderTodos(todosToRender) {
+    todoList.innerHTML = "";
+
+    todosToRender.forEach(function (todo) {
+      const li = document.createElement("li");
+
+      if (todo.completedAt) {
+        li.classList.add("completed");
+      }
+
+      const descriptionText = todo.description ? ` - ${todo.description}` : "";
+
+      li.innerHTML = `
+                <label>
+                    <input type="checkbox" ${todo.completedAt ? "checked" : ""} /> Klar
+                </label>
+                <span>${todo.title}${descriptionText} (${todo.priority || "ingen prioritet"})</span>
+                <a href="form.html?id=${todo.id}">Öppna</a>
+            `;
+
+      const checkbox = li.querySelector('input[type="checkbox"]');
+      checkbox.addEventListener("change", async function () {
+        try {
+          const updatedTodo = {
+            ...todo,
+            completedAt: checkbox.checked ? Date.now() : null,
+          };
+
+          const putResponse = await fetch(`${API_URL}/v1/todos/${todo.id}`, {
+            method: "PUT",
+            headers: headers,
+            body: JSON.stringify(updatedTodo),
+          });
+
+          if (putResponse.ok) {
+            loadTodos();
+          } else {
+            const errorData = await putResponse.json();
+            console.log(
+              `Kunde inte uppdatera. Status: ${putResponse.status}. ${errorData.error}`,
+            );
+          }
+        } catch (error) {
+          console.error("Nätverksfel vid uppdatering:", error);
+        }
+      });
+
+      todoList.appendChild(li);
+    });
+  }
+
   async function loadTodos() {
     try {
       const response = await fetch(`${API_URL}/v1/todos`, {
@@ -109,28 +210,46 @@ if (todoList) {
         return;
       }
 
-      const todos = await response.json();
+      allTodos = await response.json();
 
-      // Töm listan först så inget dubbleras
-      todoList.innerHTML = "";
+      // Om det redan står något i sökfältet (t.ex. efter att man bockat i Klar) behålls filtreringen
+      const searchInput = document.getElementById("searchInput");
+      const currentQuery = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
 
-      // Loopa igenom alla todos och skapa ett <li>-element för varje
-      todos.forEach(function (todo) {
-        const li = document.createElement("li");
-
-        // Lägg till beskrivningen om den finns
-        const descriptionText = todo.description
-          ? ` - ${todo.description}`
-          : "";
-
-        li.textContent = `${todo.title}${descriptionText} (${todo.priority || "ingen prioritet"})`;
-        todoList.appendChild(li);
-      });
+      if (currentQuery) {
+        const filtered = allTodos.filter(function (todo) {
+          return (
+            todo.title.toLowerCase().includes(currentQuery) ||
+            (todo.description || "").toLowerCase().includes(currentQuery)
+          );
+        });
+        renderTodos(filtered);
+      } else {
+        renderTodos(allTodos);
+      }
     } catch (error) {
       console.error("Kunde inte hämta todos:", error);
     }
   }
 
-  // Kör funktionen direkt när startsidan laddas
+  // 3. Filtrera listan när användaren skriver i sökfältet
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const query = searchInput.value.toLowerCase().trim();
+
+      const filteredTodos = allTodos.filter(function (todo) {
+        return (
+          todo.title.toLowerCase().includes(query) ||
+          (todo.description || "").toLowerCase().includes(query)
+        );
+      });
+
+      renderTodos(filteredTodos);
+    });
+  }
+
   loadTodos();
 }

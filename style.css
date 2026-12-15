@@ -102,3 +102,36 @@ button:hover {
   max-width: 400px;
   margin-top: 10px;
 }
+/* Styling för listpunkter och klara todos */
+#todoList li {
+  background-color: #fff;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#todoList li label {
+  margin-bottom: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Styling för Radera-knappen */
+#deleteBtn {
+  background-color: #dc3545;
+  margin-top: 10px;
+}
+
+#deleteBtn:hover {
+  background-color: #c82333;
+}
